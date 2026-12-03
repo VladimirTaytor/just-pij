@@ -6,13 +6,32 @@ const LAST_FM_API_KEY = process.env.LAST_FM_API_KEY || config.LAST_FM_API_KEY
 const LAST_FM_USERNAME = process.env.LAST_FM_USER || config.LAST_FM_USER
 
 const fetchLatestTracks = async () => {
-  const url = `${LAST_FM_BASE_URL}?method=user.getrecenttracks&user=${LAST_FM_USERNAME}&api_key=${LAST_FM_API_KEY}&format=json`
-  return axios.get(url).then(({ data }) => data.recenttracks.track)
+  const { data } = await axios.get(LAST_FM_BASE_URL, {
+    params: {
+      method: 'user.getrecenttracks',
+      user: LAST_FM_USERNAME,
+      api_key: LAST_FM_API_KEY,
+      format: 'json',
+      limit: 1
+    },
+    timeout: 5000
+  })
+
+  const tracks = data && data.recenttracks && data.recenttracks.track
+  if (!Array.isArray(tracks)) {
+    throw new Error('Last.fm response did not contain a track list')
+  }
+
+  return tracks
 }
 
 const findCurrentPlaying = async () => {
   const latestTracks = await fetchLatestTracks()
   const latestTrack = latestTracks[0]
+
+  if (!latestTrack || !latestTrack.name || !latestTrack.artist || !latestTrack.artist['#text']) {
+    return null
+  }
 
   return {
     name: `${latestTrack.artist['#text']} - ${latestTrack.name}`,
@@ -20,11 +39,23 @@ const findCurrentPlaying = async () => {
   }
 }
 
-exports.handler = async function(event, context) {
-  const nowPlaying = await findCurrentPlaying()
+exports.handler = async function() {
+  let nowPlaying = null
+  let statusCode = 200
+
+  try {
+    nowPlaying = await findCurrentPlaying()
+  } catch (error) {
+    statusCode = 502
+    console.error('Last.fm request failed', {
+      status: error.response && error.response.status,
+      code: error.code,
+      message: error.message
+    })
+  }
 
   return {
-    statusCode: 200,
+    statusCode,
     body: JSON.stringify({ nowPlaying }),
     headers: {
       "Content-Type": "application/json",

@@ -39,6 +39,11 @@
     margin-bottom: 25px;
   }
 
+  .spotify-icon {
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
   @media (max-width: 480px) {
     h1 {
       font-size: 2.8em;
@@ -91,11 +96,10 @@
 
 <script>
   import {_} from 'svelte-i18n'
-  import fetchNowPlaying from '../services/fetchNowPlaying'
-  import Playing from '../components/Playing.svelte'
+  import fetchLastPlayed from '../services/fetchLastPlayed'
   import Link from '../components/Link.svelte'
 
-  let nowPlaying = fetchNowPlaying()
+  const lastPlayed = fetchLastPlayed()
 </script>
 
 <div class="header-block">
@@ -114,19 +118,20 @@
         }
       })}</h2>
 
-      <h3>{$_('home.title.nowPlaying')}</h3>
-
-      <h3>
-        <Playing/>
-        {#await nowPlaying}
-          <b>...</b>
-        {:then track}
-          <Link plain type="external"
-                href={`https://www.youtube.com/results?search_query=${track}`}>
-            <b class="lineUp">{ track }</b>
-          </Link>
-        {/await}
-      </h3>
+      {#await lastPlayed}
+        <h3>{$_('home.title.lastPlayed')}</h3>
+        <h3><b>...</b></h3>
+      {:then track}
+        {#if track}
+          <h3>{$_('home.title.lastPlayed')}</h3>
+          <h3>
+            <Link plain type="external" href={track.url}>
+              <img class="spotify-icon" src="/images/spotify-icon.svg" alt="Spotify" width="24" height="24"/>
+              <b class="lineUp">{track.name}</b>
+            </Link>
+          </h3>
+        {/if}
+      {/await}
 
 
       <h3 style="margin-bottom: 25px">{$_('home.title.welcome')}</h3>
