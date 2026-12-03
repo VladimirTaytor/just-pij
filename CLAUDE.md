@@ -101,7 +101,7 @@ The `post` document type (used for both blog and podcast episodes) includes:
 - `Link.svelte`, `Button.svelte`, `Donate.svelte`, `Socials.svelte`
 
 ### Services
-- `fetchNowPlaying.js` - Fetches currently playing track from external API
+- `fetchLastPlayed.js` - Fetches the latest Spotify track from a Netlify function
 
 ## Key Integration Points
 
