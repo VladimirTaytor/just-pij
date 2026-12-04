@@ -1,9 +1,6 @@
 <script>
-  export let text;
   export let onclick;
-  export let type;
-
-  const currentType = type || 'button'
+  export let type = 'button';
 </script>
 
 <style>
@@ -35,6 +32,11 @@
   }
 
   .link {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    padding: 0;
     text-decoration: underline;
   }
 
@@ -43,8 +45,8 @@
   }
 </style>
 
-{#if (currentType === 'link')}
-  <a class:link={true} on:click={onclick}><slot></slot></a>
+{#if (type === 'link')}
+  <button type="button" class="link" {onclick}><slot /></button>
 {:else }
-  <button class:button={true} on:click={onclick}><slot></slot></button>
+  <button type="button" class="button" {onclick}><slot /></button>
 {/if}

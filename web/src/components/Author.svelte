@@ -1,5 +1,8 @@
 <script>
-  export let author;
+  let { portableText } = $props()
+  let author = $derived(portableText.value.author)
 </script>
 
-<span>{author.name}</span>
+{#if author}
+  <span>{author.name}</span>
+{/if}

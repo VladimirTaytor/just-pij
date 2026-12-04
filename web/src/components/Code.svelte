@@ -1,6 +1,6 @@
 <script>
-  export let code;
-  export let language;
+  let { portableText } = $props()
+  let { code, language } = $derived(portableText.value)
 </script>
 
 <style>

@@ -1,47 +1,11 @@
-// https://www.sanity.io/docs/what-you-need-to-know-about-block-text/presenting-block-text
-// https://github.com/movingbrands/svelte-portable-text
-import BlockContent from '@movingbrands/svelte-portable-text';
-// https://www.npmjs.com/package/@sanity/image-url
-import Image from './Image.svelte';
-import Code from './Code.svelte';
-import Author from './Author.svelte';
-import Link from './Link.svelte';
-import { urlFor} from '../helpers/image'
+import Author from './Author.svelte'
+import Code from './Code.svelte'
+import Image from './Image.svelte'
 
 export default {
-  marks: {
-    link: ({ children, mark }) => ({
-      component: Link,
-      childNodes: children,
-      props: mark,
-    }),
-  },
   types: {
-    mainImage: ({ node, children }) => ({
-      component: Image,
-      childNodes: children,
-      props: {
-        url: urlFor(node)
-          .width(800)
-          .auto('format')
-          .url(),
-        alt: node.alt,
-      },
-    }),
-    code: ({ node: { code, language } }) => ({
-      component: Code,
-      childNodes: [],
-      props: {
-        code,
-        language,
-      },
-    }),
-    authorReference: ({ children, node: { author } }) => ({
-      component: Author,
-      childNodes: children,
-      props: {
-        author,
-      },
-    }),
+    authorReference: Author,
+    code: Code,
+    mainImage: Image,
   },
-};
+}

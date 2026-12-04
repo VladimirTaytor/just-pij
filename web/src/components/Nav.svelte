@@ -1,17 +1,17 @@
 <script>
-	import Donate from './Donate.svelte'
-  import { _, locale } from 'svelte-i18n';
-  import {setLangCookie} from '../modules/cookies'
+  import { onMount } from 'svelte'
+  import Donate from './Donate.svelte'
+  import { format, locale, startClient } from '../i18n.js'
 
-  export let segment;
+  let { segment } = $props()
+  let ready = $state(false)
+  let nextLocale = $derived($locale === 'uk' ? 'en' : 'uk')
 
-  const changeLocale = () => {
-    const newLocale = $locale.includes('uk') ? 'en' : 'uk'
-
-    $locale = newLocale
-
-    setLangCookie(newLocale)
-  }
+  onMount(() => {
+    const stop = startClient()
+    ready = true
+    return stop
+  })
 </script>
 
 <style>
@@ -54,24 +54,31 @@
 		bottom: -1px;
 	}
 
-	a {
+	a, button {
 		text-decoration: none;
 		padding: 1em 0.5em;
 		display: block;
 	}
+  button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+  }
 </style>
 <nav>
-	<ul>
-		<li><a class='{segment === undefined ? "selected" : ""}' href='.'>{$_('nav.home')}</a></li>
-		<li><a rel=prefetch class='{segment === "episodes" ? "selected" : ""}' href='episodes'>{$_('nav.podcast')}</a></li>
-		<li><a rel=prefetch class='{segment === "blog" ? "selected" : ""}' href='blog'>{$_('nav.blog')}</a></li>
-    <li><a class='{segment === "about" ? "selected" : ""}' href='about'>{$_('nav.about')}</a></li>
+  <ul>
+    <li><a class:selected={!segment} href="/" aria-current={!segment ? 'page' : undefined}>{$format('nav.home')}</a></li>
+    <li><a class:selected={segment === 'episodes'} href="/episodes/">{$format('nav.podcast')}</a></li>
+    <li><a class:selected={segment === 'blog'} href="/blog/">{$format('nav.blog')}</a></li>
+    <li><a class:selected={segment === 'about'} href="/about/">{$format('nav.about')}</a></li>
     <li style="flex-grow: 1"></li>
     <li>
-      <a href={`#!${$locale.includes('uk') ? 'en' : 'uk'}`} on:click={() => changeLocale()}>
-        {$locale.includes('uk') ? '🇺🇦' : '🇺🇸'}
-      </a>
+      <button type="button" disabled={!ready} aria-label={nextLocale === 'uk' ? 'Українська' : 'English'} onclick={() => locale.set(nextLocale)}>
+        {$locale === 'uk' ? '🇺🇦' : '🇺🇸'}
+      </button>
     </li>
-    <li><Donate/></li>
-	</ul>
+    <li><Donate /></li>
+  </ul>
 </nav>

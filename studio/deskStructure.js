@@ -1,38 +1,25 @@
-import S from '@sanity/desk-tool/structure-builder'
-import { MdSettings } from "react-icons/md";
-import { MdPerson } from "react-icons/md";
+import { MdPerson, MdSettings } from 'react-icons/md'
 
-const hiddenDocTypes = listItem =>
-  !['category', 'author', 'post', 'siteSettings'].includes(listItem.getId())
+export const contentMenu = [
+  { id: 'siteSettings', title: 'Settings', icon: MdSettings },
+  { id: 'post', title: 'Blog posts' },
+  { id: 'author', title: 'Authors', icon: MdPerson },
+  { id: 'category', title: 'Categories' },
+]
 
-export default () =>
+export default (S) =>
   S.list()
     .title('Content')
     .items([
-      S.listItem()
-        .title('Settings')
-        .icon(MdSettings)
-        .child(
-          S.editor()
-            .id('siteSettings')
-            .schemaType('siteSettings')
-            .documentId('siteSettings')
-        ),
-      S.listItem()
-        .title('Blog posts')
-        .schemaType('post')
-        .child(S.documentTypeList('post').title('Blog posts')),
-      S.listItem()
-        .title('Authors')
-        .icon(MdPerson)
-        .schemaType('author')
-        .child(S.documentTypeList('author').title('Authors')),
-      S.listItem()
-        .title('Categories')
-        .schemaType('category')
-        .child(S.documentTypeList('category').title('Categories')),
-      // This returns an array of all the document types
-      // defined in schema.js. We filter out those that we have
-      // defined the structure above
-      ...S.documentTypeListItems().filter(hiddenDocTypes)
+      ...contentMenu.map(({ id, title, icon }) => {
+        const item = S.listItem().id(id).title(title).schemaType(id)
+        return (icon ? item.icon(icon) : item).child(
+          id === 'siteSettings'
+            ? S.editor().id(id).schemaType(id).documentId(id)
+            : S.documentTypeList(id).title(title),
+        )
+      }),
+      ...S.documentTypeListItems().filter(
+        (item) => !contentMenu.some(({ id }) => id === item.getId()),
+      ),
     ])
