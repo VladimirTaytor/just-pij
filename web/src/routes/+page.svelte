@@ -25,11 +25,6 @@
     margin-bottom: 25px;
   }
 
-  .spotify-icon {
-    margin-right: 5px;
-    vertical-align: middle;
-  }
-
   @media (max-width: 480px) {
     h1 {
       font-size: 2.8em;
@@ -54,6 +49,7 @@
 
   /* lineup class and keyframes */
   .lineUp {
+    display: inline-block;
     animation: 1s anim-lineUp ease-out;
   }
 
@@ -118,7 +114,6 @@
             <h3>{$format('home.title.lastPlayed')}</h3>
             <h3>
               <Link plain type="external" href={track.url}>
-                <img class="spotify-icon" src="/images/spotify-icon.svg" alt="Spotify" width="24" height="24"/>
                 <b class="lineUp">{track.name}</b>
               </Link>
             </h3>
