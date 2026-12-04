@@ -81,6 +81,7 @@
   import { format } from '../i18n.js'
   import fetchLastPlayed from '../services/fetchLastPlayed'
   import Link from '../components/Link.svelte'
+  import Playing from '../components/Playing.svelte'
 
   let lastPlayed = $state(null)
 
@@ -107,12 +108,13 @@
 
       {#if lastPlayed}
         {#await lastPlayed}
-          <h3>{$format('home.title.lastPlayed')}</h3>
-          <h3><b>...</b></h3>
+          <h3>{$format('home.title.nowPlaying')}</h3>
+          <h3><Playing/> <b>...</b></h3>
         {:then track}
           {#if track}
-            <h3>{$format('home.title.lastPlayed')}</h3>
+            <h3>{$format('home.title.nowPlaying')}</h3>
             <h3>
+              <Playing/>
               <Link plain type="external" href={track.url}>
                 <b class="lineUp">{track.name}</b>
               </Link>

@@ -12,7 +12,7 @@
   "home": {
     "title": {
       "phrase": "Вітаю друже у домівці мого <a href=\"{podcastUrl}\">подкасту</a>, <a href=\"{blogUrl}\">блогу</a> та <a href=\"{portfolioUrl}\">портфоліо</a>",
-      "lastPlayed": "Останній прослуханий трек",
+      "nowPlaying": "Зараз лунає: ",
       "welcome": "Почувай себе як вдома (/^▽^)/"
     }
   },
