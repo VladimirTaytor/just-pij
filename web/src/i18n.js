@@ -1,77 +1,31 @@
-import {
-  register,
-  init,
-  getLocaleFromNavigator,
-  locale as $locale,
-} from 'svelte-i18n';
+import { IntlMessageFormat } from 'intl-messageformat'
+import { derived, writable } from 'svelte/store'
+import en from '../messages/en.json'
+import uk from '../messages/uk.json'
 
-import {setCookie, getCookie, setLangCookie} from './modules/cookies.js';
+const messages = { en, uk }
 
-const INIT_OPTIONS = {
-  fallbackLocale: 'en',
-  initialLocale: null,
-  loadingDelay: 200,
-  formats: {},
-  warnOnMissingMessages: true,
-};
+export const locale = writable('en')
 
-let currentLocale = null;
+export const format = derived(locale, (language) => {
+  return (key, { values } = {}) => {
+    const fields = key.split('.')
+    const lookup = (dictionary) => fields.reduce((entry, field) => entry?.[field], dictionary)
+    const message = lookup(messages[language]) ?? lookup(en) ?? key
+    return new IntlMessageFormat(message, language, undefined, {
+      ignoreTag: true,
+    }).format(values)
+  }
+})
 
-register('en', () => import('../messages/en.json'));
-register('uk', () => import('../messages/uk.json'));
-
-$locale.subscribe((value) => {
-  if (value == null) return;
-
-  currentLocale = value;
-
-  // if running in the client, save the language preference in a cookie
-  if (typeof window !== 'undefined') {
-      setLangCookie(value)
-    }
-});
-
-// initialize the i18n library in client
 export function startClient() {
-  init({
-    ...INIT_OPTIONS,
-    initialLocale: getCookie('locale') || getLocaleFromNavigator(),
-  });
-}
+  const savedLocale = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/)?.[1]
+  const preference = savedLocale || navigator.language
+  locale.set(/^uk(?:[-_]|$)/i.test(preference) ? 'uk' : 'en')
 
-// init only for routes (urls with no extensions such as .js, .css, etc) and for service worker
-const DOCUMENT_REGEX = /(^([^.?#@]+)?([?#](.+)?)?|service-worker.*?\.html)$/;
-// initialize the i18n library in the server and returns its middleware
-export function i18nMiddleware() {
-  // initialLocale will be set by the middleware
-  init(INIT_OPTIONS);
-
-  return (req, res, next) => {
-    const isDocument = DOCUMENT_REGEX.test(req.originalUrl);
-    // get the initial locale only for a document request
-    if (!isDocument) {
-      next();
-      return;
-    }
-
-    let locale = getCookie('locale', req.headers.cookie);
-
-    // no cookie, let's get the first accepted language
-    if (locale == null) {
-      if (req.headers['accept-language']) {
-        const headerLang = req.headers['accept-language'].split(',')[0].trim();
-        if (headerLang.length > 1) {
-          locale = headerLang;
-        }
-      } else {
-        locale = INIT_OPTIONS.initialLocale || INIT_OPTIONS.fallbackLocale;
-      }
-    }
-
-    if (locale != null && locale !== currentLocale) {
-      $locale.set(locale);
-    }
-
-    next();
-  };
+  return locale.subscribe((language) => {
+    document.documentElement.lang = language
+    const secure = location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = `locale=${language}; Path=/; SameSite=Lax${secure}`
+  })
 }

@@ -1,8 +1,8 @@
 <script>
   export let href;
-  export let type;
-  export let social;
-  export let plain;
+  export let type = undefined;
+  export let social = false;
+  export let plain = false;
 </script>
 <style>
   .social {

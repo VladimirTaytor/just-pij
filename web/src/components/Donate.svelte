@@ -75,4 +75,4 @@
 
 </style>
 
-<a class="gradient-text" href="donate">donate</a>
+<a class="gradient-text" href="/donate/">donate</a>

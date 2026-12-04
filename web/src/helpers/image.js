@@ -1,6 +1,6 @@
-import urlBuilder from '@sanity/image-url'
-import client from '../sanityClient'
+import { createImageUrlBuilder } from '@sanity/image-url'
+import project from '../../../studio/project.json'
 
-const urlFor = source => urlBuilder(client).image(source);
+const builder = createImageUrlBuilder(project)
 
-export { urlFor }
+export const urlFor = (source) => builder.image(source)

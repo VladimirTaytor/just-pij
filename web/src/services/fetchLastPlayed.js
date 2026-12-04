@@ -1,6 +1,4 @@
 const fetchLastPlayed = async () => {
-  if (!process.browser) return null
-
   try {
     const response = await fetch('/.netlify/functions/spotifyLastPlayed', {
       headers: {

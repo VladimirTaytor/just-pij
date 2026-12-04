@@ -1,27 +1,26 @@
-# PJ Podcast
+# Just Pij
 
-_Fully customizable blog template with a Svelte.js front-end._
+Just Pij is a bilingual podcast and blog built with SvelteKit and Sanity Studio. Netlify hosts the public website and the Studio as separate sites.
 
-Deployed from [sanity.io/create](https://www.sanity.io/create?template=sanity-io/sanity-template-sapper-blog)
+## Local development
 
-## What you have
+1. Use the Node.js version in [`.nvmrc`](.nvmrc).
+2. Run `npm ci` from the repository root. Both npm workspaces share the root lockfile.
+3. Copy [`.env.example`](.env.example) to `.env` and set `SANITY_TOKEN` to a Viewer token for the production dataset. The website uses it on the server to render the podcast catalogue.
+4. Run `npm run dev`. The [website](http://localhost:3000) and [Studio](http://localhost:3333) run together.
 
-- A Military-grade progressive blog with [Sapper](https://sapper.svelte.dev/)
-- Structured content using [Sanity.io](https://www.sanity.io)
-- Global deployment on [Netlify](https://netlify.com)
+Use `npm run dev:web` or `npm run dev:studio` to start one workspace. Run `npm run lint` for the Studio lint check and `npm test` for the website's Cypress tests and Sanity schema validation. If Cypress needs its desktop binary, run `npm exec --workspace web -- cypress install`.
 
-## Quick start
+## Build and deploy
 
-1. Clone this repository
-2. `npm install` in the project root folder on local
-3. `npm run dev` to start the studio and frontend locally
-   - Your studio should be running on [http://localhost:3333](http://localhost:3333)
-   - Your frontend should be running on [http://localhost:3000](http://localhost:3000)
-4. `npm run build` to build to production locally
+Run `npm run build` to build both workspaces. `npm run build-web` and `npm run build-studio` build them individually.
 
-## Deploy changes
+| Netlify site | Publish directory |
+| --- | --- |
+| Public website | `web/__sapper__/export` |
+| Sanity Studio | `studio/dist` |
 
-Netlify automatically deploys new changes commited to master on GitHub. If you want to change deployment branch, do so in [build & deploy settings on Netlify](https://www.netlify.com/docs/continuous-deployment/#branches-deploys).
+Both Netlify sites run the root build command. It selects the relevant workspace using Netlify’s site ID. Set `SANITY_TOKEN` with Builds scope on the website site. Netlify serves the prerendered pages and runs the Spotify endpoint from the root `functions/` directory. After publishing content in Sanity, trigger a website rebuild from the Studio dashboard.
 
 ## Spotify listening history
 
@@ -48,9 +47,3 @@ The homepage displays the latest song from the Spotify account that authorizes t
 4. Add `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` to the Netlify production environment with Functions access. On Starter, masked secrets use the Builds, Functions, and Runtime scopes. Redeploy and check that `/.netlify/functions/spotifyLastPlayed` returns a track after you've played a song.
 
 Spotify refresh tokens expire after six months. Use the [project renewal skill](.agents/skills/renew-spotify-token/SKILL.md) to reauthorize Spotify and update `SPOTIFY_REFRESH_TOKEN` in Netlify. [Spotify refresh token documentation](https://developer.spotify.com/documentation/web-api/tutorials/refreshing-tokens)
-
-## Stuck? Get help
-
-[![Slack Community Button](https://slack.sanity.io/badge.svg)](https://slack.sanity.io/)
-
-Join [Sanity’s developer community](https://slack.sanity.io) or ping us [on twitter](https://twitter.com/sanity_io).

@@ -4,9 +4,6 @@
 # Dependency directories
 /node_modules
 
-# lerna files
-/lerna-debug.log
-
 # Environment variables
 .env
 .env.local

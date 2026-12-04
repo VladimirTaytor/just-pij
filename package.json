@@ -1,27 +1,40 @@
 {
   "private": true,
-  "name": "sanity-sapper-blog",
+  "name": "just-pij",
   "version": "1.0.26",
-  "scripts": {
-    "build": "lerna run build --parallel",
-    "build-studio": "lerna bootstrap && (cd studio && npm run build)",
-    "build-web": "lerna bootstrap && (cd web && npm run export)",
-    "dev": "lerna run dev --parallel",
-    "format": "lerna run format",
-    "graphql-deploy": "lerna run graphql-deploy",
-    "lint": "lerna run lint",
-    "postinstall": "lerna bootstrap",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "workspaces": [
+    "web",
+    "studio"
+  ],
+  "engines": {
+    "node": "^26.0.0"
   },
-  "devDependencies": {
-    "@sanity/cli": "^2.23.2",
-    "lerna": "^3.14.0"
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "build:all": "run-p build-web build-studio",
+    "build-web": "npm run build --workspace web",
+    "build-studio": "npm run build --workspace studio",
+    "dev": "run-p dev:web dev:studio",
+    "dev:web": "npm run dev --workspace web",
+    "dev:studio": "npm run dev --workspace studio",
+    "format": "npm run format --workspaces --if-present",
+    "graphql-deploy": "npm run graphql-deploy --workspace studio",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
   },
   "dependencies": {
-    "axios": "^0.24.0",
-    "cookie-parser": "^1.4.6",
-    "lodash.get": "^4.4.2",
-    "sapper-google-analytics": "^1.0.2",
-    "svelte-i18n": "^3.3.13"
+    "axios": "^1.22.0"
+  },
+  "devDependencies": {
+    "npm-run-all2": "^9.1.0"
+  },
+  "overrides": {
+    "@module-federation/dts-plugin": {
+      "ws": "^8.23.1"
+    },
+    "@vercel/frameworks": {
+      "js-yaml": "^3.15.2",
+      "smol-toml": "^1.9.1"
+    }
   }
 }

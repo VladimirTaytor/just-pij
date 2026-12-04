@@ -1,45 +1,33 @@
 {
   "private": true,
-  "name": "sanity-sapper-blog-web",
-  "description": "Sapper frontend",
+  "name": "just-pij-web",
+  "description": "Just Pij website",
   "version": "0.0.21",
+  "type": "module",
   "scripts": {
-    "dev": "sapper dev",
-    "build": "sapper export",
-    "export": "sapper export",
-    "start": "node __sapper__/build",
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "export": "vite build",
+    "start": "vite preview --port 3000",
     "cy:run": "cypress run",
     "cy:open": "cypress open",
     "test": "run-p --race dev cy:run"
   },
   "dependencies": {
-    "@sanity/client": "^2.1.0",
-    "@sanity/image-url": "^0.140.19",
-    "compression": "^1.7.4",
-    "dotenv": "^17.3.1",
-    "groq": "^0.147.0",
-    "polka": "^1.0.0-next.11",
-    "sirv": "^0.4.2"
+    "@portabletext/svelte": "^4.0.1",
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0",
+    "intl-messageformat": "^12.2.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.0.0",
-    "@babel/plugin-syntax-dynamic-import": "^7.0.0",
-    "@babel/plugin-transform-runtime": "^7.0.0",
-    "@babel/preset-env": "^7.0.0",
-    "@babel/runtime": "^7.0.0",
-    "@movingbrands/svelte-portable-text": "0.0.7",
-    "@rollup/plugin-commonjs": "11.0.2",
-    "@rollup/plugin-json": "^4.0.0",
-    "@rollup/plugin-node-resolve": "^7.1.1",
-    "@rollup/plugin-replace": "^2.2.0",
-    "@sanity/block-content-to-hyperscript": "^2.0.10",
-    "npm-run-all": "^4.1.5",
-    "rollup": "^2.2.0",
-    "rollup-plugin-babel": "^4.0.2",
-    "rollup-plugin-svelte": "^7.1.0",
-    "rollup-plugin-terser": "^4.0.4",
-    "sapper": "^0.27.11",
-    "svelte": "^3.55.0",
-    "svelte-loader": "^2.13.6"
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "cypress": "^16.5.0",
+    "svelte": "^5.57.1",
+    "vite": "^8.4.1"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }

@@ -1,4 +1,4 @@
-import {format} from 'date-fns'
+import {format, isValid} from 'date-fns'
 
 export default {
   name: 'post',
@@ -154,13 +154,13 @@ export default {
       media: 'mainImage'
     },
     prepare ({title = 'No title', publishedAt, slug, media}) {
-      const dateSegment = format(publishedAt, 'YYYY/MM')
-      const path = `/${dateSegment}/${slug.current}/`
-      return {
-        title,
-        media,
-        subtitle: publishedAt ? path : 'Missing publishing date'
+      const date = new Date(publishedAt)
+      if (!publishedAt || !isValid(date)) {
+        return {title, media, subtitle: 'Missing publishing date'}
       }
+
+      const subtitle = slug?.current ? `/${format(date, 'yyyy/MM')}/${slug.current}/` : 'Missing slug'
+      return {title, media, subtitle}
     }
   }
 }
