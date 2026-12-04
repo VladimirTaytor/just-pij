@@ -18,9 +18,6 @@
     animation-duration: 1s;
     animation-iteration-count: infinite;
   }
-  .paused.playing .bar {
-    animation-iteration-count: 1;
-  }
   .n1 {
     animation-delay: 0.5s;
   }
@@ -44,6 +41,12 @@
   }
   .n8 {
     animation-delay: 1.9s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .now.playing .bar {
+      height: 4px;
+      animation: none;
+    }
   }
   @keyframes pulse {
     0% {
@@ -73,7 +76,7 @@
   }
 </style>
 
-<div class="now playing">
+<span class="now playing" aria-hidden="true">
   <span class="bar n1">A</span>
   <span class="bar n2">B</span>
   <span class="bar n3">c</span>
@@ -82,4 +85,4 @@
   <span class="bar n6">F</span>
   <span class="bar n7">G</span>
   <span class="bar n8">H</span>
-</div>
+</span>
